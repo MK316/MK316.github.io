@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MK316 — language, education, and technology. Research, digital classroom, and applications by Miran Kim at Gyeongsang National University.">
+<meta name="color-scheme" content="light">
+<title>MK316 · Language, Education &amp; Technology</title>
+<style>
+  :root {
+    --paper: #fff;
+    --ink: #222522;
+    --soft: #646862;
+    --olive: #657456;
+    --line: #e2e5df;
+    --wash: #f5f6f3;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:var(--olive); }
+  button, input { font:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--olive); outline-offset:4px; }
+  img { max-width:100%; display:block; }
+  h1,h2,h3,p,figure { margin:0; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:1320px; padding-inline:clamp(24px,5.4vw,82px); margin-inline:auto; }
+  .skip { position:absolute; left:12px; top:-60px; padding:10px 16px; background:#fff; border:1px solid var(--line); z-index:10; }
+  .skip:focus { top:12px; }
+  .site-header { display:flex; align-items:center; justify-content:space-between; gap:36px; min-height:94px; border-bottom:1px solid var(--line); }
+  .brand { font-size:24px; font-weight:750; letter-spacing:-.065em; white-space:nowrap; }
+  .brand span { color:var(--olive); font-weight:500; }
+  .site-nav { display:flex; gap:clamp(13px,2.2vw,31px); flex-wrap:wrap; align-items:center; }
+  .site-nav a { font-size:.86rem; white-space:nowrap; }
+  .site-nav a:last-child { color:var(--olive); font-weight:650; }
+  .menu-toggle { display:none; border:0; padding:8px 0 8px 12px; background:none; color:var(--ink); }
+  .eyebrow { font-size:.69rem; font-weight:650; letter-spacing:.15em; text-transform:uppercase; color:var(--olive); }
+  .hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(35px,6.8vw,100px); padding-block:clamp(66px,8vw,115px) 40px; }
+  .hero h1 { font-family:var(--serif); font-size:clamp(3.2rem,6.45vw,6.35rem); line-height:.98; font-weight:400; letter-spacing:-.055em; margin-block:25px 25px; }
+  .hero h1 span { display:block; }
+  .hero h1 .last { color:var(--olive); }
+  .hero-intro { font-size:clamp(.98rem,1.3vw,1.13rem); color:var(--soft); max-width:40ch; }
+  .hero-foot { display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:30px; }
+  .hero-foot a { border-bottom:1px solid var(--olive); padding-bottom:4px; font-weight:600; font-size:.87rem; }
+  .hero-photo { width:100%; }
+  .hero-photo img { width:100%; height:auto; }
+  .photo-caption { display:flex; justify-content:space-between; gap:12px; margin-top:9px; font-size:.72rem; color:var(--soft); }
+  .identity { border-top:1px solid var(--line); padding-top:15px; margin-top:18px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:.73rem; color:var(--soft); }
+  .visitor { height:19px; width:auto; display:inline-block; vertical-align:middle; }
+  .cats { margin-block:13px 32px; }
+  .cats img { width:100%; height:auto; object-fit:contain; max-height:145px; }
+  .cats-fallback { height:1px; background:var(--line); }
+  .quick-index { border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:0 36px; margin-bottom:clamp(50px,8vw,94px); }
+  .quick-index a { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 14px; padding:19px 0; border-bottom:1px solid var(--line); }
+  .quick-index strong { display:block; font-family:var(--serif); font-weight:400; font-size:1.42rem; letter-spacing:-.035em; }
+  .quick-index small { display:block; margin-top:3px; color:var(--soft); font-size:.77rem; }
+  .arrow { color:var(--olive); font-size:1.15rem; transition:transform .18s ease; }
+  a:hover .arrow { transform:translate(2px,-2px); }
+  .section { border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.15fr); gap:clamp(24px,5vw,72px); padding-block:clamp(40px,5.5vw,70px); }
+  .section h2 { font-family:var(--serif); font-size:clamp(2.1rem,3.9vw,3.5rem); font-weight:400; line-height:1.08; letter-spacing:-.045em; }
+  .section-intro { margin-top:12px; font-size:.9rem; color:var(--soft); max-width:29ch; }
+  .section-content > p { max-width:66ch; color:var(--soft); }
+  .section-content > p + p { margin-top:13px; }
+  .text-link { display:inline-flex; align-items:center; gap:7px; margin-top:18px; font-size:.86rem; font-weight:600; color:var(--olive); border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .detail-list { list-style:none; margin:0; padding:0; }
+  .detail-list > li + li { border-top:1px solid var(--line); }
+  .detail-list li { padding:14px 0; }
+  .detail-list li:first-child { padding-top:0; }
+  .detail-list a { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .detail-list strong { font-weight:600; font-size:1rem; display:block; }
+  .detail-list small { color:var(--soft); display:block; font-size:.8rem; margin-top:3px; }
+  .topics { list-style:none; padding:0; margin:22px 0 0; }
+  .topics li { border-bottom:1px solid var(--line); padding:10px 0; }
+  .topics li:first-child { border-top:1px solid var(--line); }
+  .apps { border-top:1px solid var(--line); padding-block:clamp(50px,6vw,80px); }
+  .apps-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:28px; }
+  .apps-heading h2 { font-family:var(--serif); font-size:clamp(3rem,6vw,5rem); font-weight:400; letter-spacing:-.055em; line-height:1; }
+  .apps-heading p { color:var(--soft); margin-top:14px; font-size:.94rem; }
+  .app-controls { display:flex; align-items:center; gap:16px 28px; flex-wrap:wrap; justify-content:space-between; border-block:1px solid var(--line); padding:13px 0; }
+  .filters { display:flex; flex-wrap:wrap; gap:4px 20px; }
+  .filter { border:0; border-bottom:2px solid transparent; padding:8px 0; color:var(--soft); background:transparent; cursor:pointer; font-size:.84rem; }
+  .filter[aria-pressed="true"] { color:var(--olive); border-color:var(--olive); font-weight:700; }
+  .search { display:flex; align-items:center; gap:9px; min-width:170px; }
+  .search label { font-size:.76rem; color:var(--soft); }
+  .search input { min-width:0; width:190px; border:0; border-bottom:1px solid var(--line); padding:6px 3px; color:var(--ink); background:white; border-radius:0; font-size:.87rem; }
+  .app-count { font-size:.75rem; color:var(--soft); padding-top:15px; }
+  .app-group { display:grid; grid-template-columns:minmax(125px,1fr) minmax(0,3fr); gap:22px; padding-block:23px; border-bottom:1px solid var(--line); }
+  .app-group h3 { font-size:.8rem; font-weight:650; color:var(--olive); padding-top:12px; }
+  .app-list { list-style:none; margin:0; padding:0; }
+  .app-item + .app-item { border-top:1px solid var(--line); }
+  .app-item a { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:15px; align-items:center; padding:12px 0; }
+  .app-item strong { font-size:1rem; font-weight:600; display:block; }
+  .app-item small { font-size:.8rem; color:var(--soft); display:block; margin-top:3px; }
+  .platform { font-size:.68rem; color:var(--soft); white-space:nowrap; }
+  .empty { padding:28px 0; color:var(--soft); }
+  .site-footer { border-top:1px solid var(--line); padding-block:24px 44px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--soft); font-size:.75rem; }
+  @media (max-width:880px) {
+    .site-header { min-height:72px; flex-wrap:wrap; gap:0; padding-block:15px; }
+    .menu-toggle { display:inline-flex; align-items:center; gap:6px; font-size:.86rem; cursor:pointer; }
+    .site-nav { display:none; flex-basis:100%; padding-top:15px; gap:11px 21px; }
+    .site-nav.is-open { display:flex; }
+    .hero { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:30px; padding-top:55px; }
+    .hero h1 { font-size:clamp(2.8rem,7.4vw,5rem); }
+    .section { grid-template-columns:1fr; gap:24px; }
+    .section-intro { max-width:55ch; }
+  }
+  @media (max-width:600px) {
+    .wrap { padding-inline:21px; }
+    .brand { font-size:22px; }
+    .hero { grid-template-columns:1fr; padding-top:49px; padding-bottom:28px; gap:35px; }
+    .hero h1 { font-size:clamp(3.25rem,13vw,4.6rem); }
+    .quick-index { grid-template-columns:1fr; }
+    .apps-heading { align-items:start; flex-direction:column; }
+    .app-controls { align-items:start; flex-direction:column; gap:8px; }
+    .search, .search input { width:100%; }
+    .app-group { grid-template-columns:1fr; gap:8px; padding-block:17px; }
+    .app-group h3 { padding-top:0; }
+    .app-item a { grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; }
+    .app-item a .platform { grid-column:1; grid-row:2; }
+    .app-item a .arrow { grid-column:2; grid-row:1 / span 2; }
+    .cats { margin-bottom:24px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header" id="home">
+  <a class="brand" href="#home" aria-label="MK316 homepage">MK316<span>.github.io</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#talks">Talks &amp; Workshops</a>
+    <a href="#resources">Resources</a>
+    <a href="#apps">App Studio</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Miran Kim · Gyeongsang National University</p>
+      <h1 id="hero-title"><span>Language.</span><span>Education.</span><span class="last">Technology.</span></h1>
+      <p class="hero-intro">Exploring language and learning through research, teaching, and code.</p>
+      <div class="hero-foot">
+        <a href="#teaching">Digital Classroom <span aria-hidden="true">↗</span></a>
+        <a href="#apps">Explore the apps <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div>
+      <figure class="hero-photo">
+        <!-- Existing original photo. Absolute URL also works when this HTML is opened locally. -->
+        <img src="https://mk316.github.io/images/mainlogo01.png" alt="Black-and-white photograph of snow-covered traditional Korean earthenware jars in a garden" fetchpriority="high">
+        <figcaption class="photo-caption"><span>MK316 depuis 2022</span><span>Est. 15 May 2022</span></figcaption>
+      </figure>
+      <div class="identity">
+        <!-- Same visitor counter identity as the old homepage. -->
+        <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
+        <span>Since May 15, 2022</span>
+      </div>
+    </div>
+  </section>
+  <div class="cats">
+    <!-- Existing cat artwork; local copy may be used if the remote image stops loading. -->
+    <img id="cat-line" src="https://github.com/MK316/MK-316/raw/main/images/octocat-2-line.png" alt="Two black cats, one using a laptop, joined by a thin line" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='images/octocat-2-line.png'}else{this.hidden=true;document.getElementById('cats-fallback').hidden=false}">
+    <div id="cats-fallback" class="cats-fallback" hidden></div>
+  </div>
+  <nav class="quick-index" aria-label="Explore the site">
+    <a href="#research"><span><strong>Research</strong><small>Phonetics, phonology &amp; language learning</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    <a href="#teaching"><span><strong>Teaching</strong><small>Courses &amp; digital classrooms</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    <a href="#talks"><span><strong>Talks &amp; Workshops</strong><small>Academic exchange &amp; coding for education</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    <a href="#apps"><span><strong>App Studio</strong><small>Tools I build, use, and refine</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div><h2 id="about-title">About</h2><p class="section-intro">Miran Kim<br>Department of English Education, GNU</p></div>
+    <div class="section-content">
+      <p>I am a phonetics and phonology researcher and educator at Gyeongsang National University. My interests bring together speech, language learning, pronunciation teaching, and the digital literacy of future English teachers.</p>
+      <p>I also explore how coding and AI can support meaningful learning, from classroom applications to tools for language research.</p>
+      <a class="text-link" href="https://github.com/MK316" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div><h2 id="research-title">Research</h2><p class="section-intro">Areas of inquiry and tools for language research.</p></div>
+    <div class="section-content">
+      <ul class="topics">
+        <li>Phonetics &amp; Phonology</li>
+        <li>Speech &amp; Prosody</li>
+        <li>Pronunciation Teaching &amp; Assessment</li>
+        <li>Digital &amp; AI Literacy in English Education</li>
+      </ul>
+      <a class="text-link" href="https://researchapps.streamlit.app/" target="_blank" rel="noopener noreferrer">Research applications <span aria-hidden="true">↗</span></a>
+      <!-- Add publication links here when available. -->
+    </div>
+  </section>
+
+  <section class="section" id="teaching" aria-labelledby="teaching-title">
+    <div><h2 id="teaching-title">Teaching</h2><p class="section-intro">Learn Python coding for language research and education.</p></div>
+    <div class="section-content">
+      <ul class="detail-list">
+        <li><a href="https://mk316home.streamlit.app/About_My_Digital_Classroom" target="_blank" rel="noopener noreferrer"><span><strong>Digital Classroom Archives</strong><small>Courses and customized learning platforms</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://engproclassroom.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Pronunciation</strong><small>Undergraduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://englishphonetics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Phonetics</strong><small>Undergraduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://applied-linguistics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Applied Linguistics</strong><small>Graduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="talks" aria-labelledby="talks-title">
+    <div><h2 id="talks-title">Talks &amp;<br>Workshops</h2><p class="section-intro">Sharing ideas, experiences, and educational experiments.</p></div>
+    <div class="section-content">
+      <ul class="detail-list">
+        <li><a href="https://github.com/MK316/workshops/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span><strong>Talks &amp; Workshop Archives</strong><small>AI, digital literacy, Python and classroom applications · Since 2022</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://gnu26112.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Bringing Streamlit into Your Classroom</strong><small>GNU Humanities AI Research Group · January 2026</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apps" id="apps" aria-labelledby="apps-title">
+    <div class="apps-heading">
+      <div><h2 id="apps-title">App Studio<span style="color:var(--olive)">.</span></h2><p>A collection of tools I build, use, and refine.</p></div>
+    </div>
+    <div class="app-controls" id="app-controls" hidden>
+      <div class="filters" role="group" aria-label="Filter apps by type">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All apps</button>
+        <button class="filter" type="button" data-filter="creation" aria-pressed="false">My Creations</button>
+        <button class="filter" type="button" data-filter="toolkit" aria-pressed="false">My Toolkit</button>
+      </div>
+      <div class="search"><label for="app-search">Search</label><input id="app-search" type="search" placeholder="Find an app…" autocomplete="off"></div>
+    </div>
+    <p class="app-count" id="app-count" aria-live="polite" hidden></p>
+    <!-- ==========================================================
+         APP LIST / 앱 목록 수정
+         Add new apps by copying an <li class="app-item"> block.
+         data-type="creation" = My Creations
+         data-type="toolkit"  = My Toolkit
+         Replace href with the actual public or authenticated app URL.
+         Do not put passwords, keys, student information, or private data here.
+         ========================================================== -->
+    <div class="app-group">
+      <h3>Teaching &amp; Learning</h3>
+      <ul class="app-list">
+        <li class="app-item" data-type="creation"><a href="https://mk316home.streamlit.app/About_My_Digital_Classroom" target="_blank" rel="noopener noreferrer"><span><strong>Digital Classroom Archives</strong><small>Course applications and learning platforms</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="creation"><a href="https://engproclassroom.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Pronunciation</strong><small>Pronunciation classroom</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="creation"><a href="https://englishphonetics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Phonetics</strong><small>Phonetics classroom</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="creation"><a href="https://applied-linguistics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Applied Linguistics</strong><small>Graduate digital classroom</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="creation"><a href="https://apps4u.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Apps4U</strong><small>Learning tools for future English teachers</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="creation"><a href="https://apps4u.streamlit.app/APP%3A_TCE_Searching" target="_blank" rel="noopener noreferrer"><span><strong>TCE Exam Search</strong><small>Search past phonetics and phonology examination questions</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <div class="app-group">
+      <h3>Research &amp; Experiments</h3>
+      <ul class="app-list">
+        <li class="app-item" data-type="creation"><a href="https://researchapps.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Research Applications</strong><small>Text processing and research utilities</small></span><span class="platform">Streamlit</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <div class="app-group">
+      <h3>Classroom &amp; Projects</h3>
+      <ul class="app-list">
+        <li class="app-item" data-type="creation"><a href="https://mk316.github.io/Digital-Literacy-Class/peer-feedback/" target="_blank" rel="noopener noreferrer"><span><strong>Peer Feedback</strong><small>Digital Literacy &amp; English Education project feedback</small></span><span class="platform">GitHub Pages</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <!-- Add Grades Portal and Mentoring Scheduler here only after their URLs are supplied.
+        Example:
+        <li class="app-item" data-type="creation"><a href="https://YOUR-AUTHENTICATED-APP-URL" target="_blank" rel="noopener noreferrer"><span><strong>Mentoring Scheduler</strong><small>Teacher mentoring</small></span><span class="platform">Apps Script</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        -->
+      </ul>
+    </div>
+    <div class="app-group">
+      <h3>Development Toolkit</h3>
+      <ul class="app-list">
+        <li class="app-item" data-type="toolkit"><a href="https://github.com/" target="_blank" rel="noopener noreferrer"><span><strong>GitHub</strong><small>Code repositories and version control</small></span><span class="platform">Web</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="toolkit"><a href="https://share.streamlit.io/" target="_blank" rel="noopener noreferrer"><span><strong>Streamlit Community Cloud</strong><small>Python web application deployment</small></span><span class="platform">Web</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li class="app-item" data-type="toolkit"><a href="https://script.google.com/" target="_blank" rel="noopener noreferrer"><span><strong>Google Apps Script</strong><small>Web apps and workflow automation</small></span><span class="platform">Web</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <p class="empty" id="empty-apps" hidden>No apps match your search.</p>
+  </section>
+
+  <section class="section" id="resources" aria-labelledby="resources-title">
+    <div><h2 id="resources-title">Resources</h2><p class="section-intro">Code, materials, and examples for learning by making.</p></div>
+    <div class="section-content">
+      <ul class="detail-list">
+        <li><a href="https://github.com/MK316" target="_blank" rel="noopener noreferrer"><span><strong>GitHub Repositories</strong><small>Open code and learning materials</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/MK316/APP4U/blob/main/data/Gradio_appcode.ipynb" target="_blank" rel="noopener noreferrer"><span><strong>Gradio App Code</strong><small>Application-building notebook</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <span>MK316 · Department of English Education, GNU</span>
+  <span><a href="https://github.com/MK316" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></span>
+</footer>
+</div>
+<script>
+  (() => {
+    "use strict";
+    const menu = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("site-nav");
+    const closeMenu = () => {
+      menu.setAttribute("aria-expanded", "false");
+      nav.classList.remove("is-open");
+    };
+    menu.addEventListener("click", () => {
+      const isOpen = menu.getAttribute("aria-expanded") === "true";
+      menu.setAttribute("aria-expanded", String(!isOpen));
+      nav.classList.toggle("is-open", !isOpen);
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    window.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+
+    const controls = document.getElementById("app-controls");
+    const search = document.getElementById("app-search");
+    const buttons = [...controls.querySelectorAll(".filter")];
+    const groups = [...document.querySelectorAll(".app-group")];
+    const count = document.getElementById("app-count");
+    const empty = document.getElementById("empty-apps");
+    let current = "all";
+
+    function updateApps() {
+      const tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      groups.forEach(group => {
+        let groupVisible = 0;
+        group.querySelectorAll(".app-item").forEach(item => {
+          const text = (group.querySelector("h3").textContent + " " + item.textContent).toLowerCase();
+          const matches = (current === "all" || item.dataset.type === current) &&
+                          tokens.every(token => text.includes(token));
+          item.hidden = !matches;
+          if (matches) { groupVisible++; visible++; }
+        });
+        group.hidden = groupVisible === 0;
+      });
+      count.textContent = visible + (visible === 1 ? " app" : " apps");
+      empty.hidden = visible !== 0;
+    }
+
+    buttons.forEach(button => button.addEventListener("click", () => {
+      current = button.dataset.filter;
+      buttons.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+      updateApps();
+    }));
+    search.addEventListener("input", updateApps);
+    controls.hidden = false;
+    count.hidden = false;
+    updateApps();
+  })();
+</script>
+</body>
+</html>
