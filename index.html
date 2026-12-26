@@ -107,7 +107,9 @@
     100% { transform:translateY(-50%); }
   }
   .identity { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px 15px; align-items:center; justify-content:flex-start; font-size:.73rem; color:var(--soft); }
-  .visitor { height:19px; width:auto; display:inline-block; vertical-align:middle; }
+  .homepage-counter { display:inline-flex; align-items:baseline; gap:7px; font-size:.75rem; color:var(--soft); }
+  #homepage-visit-count { font-size:.95rem; color:var(--olive); font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.025em; }
+  .counter-since { color:var(--soft); font-size:.68rem; border-left:1px solid var(--line); padding-left:12px; }
   .cats { margin-block:0 6px; }
   .cats img { width:100%; height:auto; object-fit:contain; object-position:center; max-height:76px; }
   .cats-fallback { height:1px; background:var(--line); }
@@ -223,9 +225,9 @@
       <h1 id="hero-title">What It Means to Speak</h1>
       <p class="hero-intro">Rethinking language, learning, and human communication in the age of AI.</p>
       <div class="identity">
-        <!-- Same visitor counter identity as the old homepage. -->
-        <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
-        <span>Since May 15, 2022</span>
+        <!-- Homepage-only counter, with the old counter's final total carried forward. -->
+        <span class="homepage-counter">Homepage visits <strong id="homepage-visit-count" aria-live="polite" title="Counter not connected">—</strong></span>
+        <span class="counter-since" title="Includes the legacy counter total; homepage-only tracking begins at the migration.">Since May 15, 2022 · legacy total included</span>
       </div>
       <div class="hero-foot">
         <a href="#teaching">Digital Classroom <span aria-hidden="true">↗</span></a>
@@ -377,6 +379,95 @@
 <script>
   (() => {
     "use strict";
+
+    // =========================================================
+    // HOMEPAGE COUNTER / 방문 카운터 연결
+    // 1. Deploy HomepageCounter.gs as a public Apps Script web app.
+    // 2. Paste the deployed URL ending in /exec below.
+    // The root homepage increments; preview.html/local previews read only.
+    // =========================================================
+    const COUNTER_URL = "https://script.google.com/macros/s/AKfycbxtPxNteK9J8X9m09cyKSHCi2suQR6ll3AnOa-SMXIDrORcqzDRx_W3ZUWpLmu8KW2D/exec";
+
+    async function loadHomepageCounter() {
+      const output = document.getElementById("homepage-visit-count");
+      if (!output) return;
+
+      let endpoint;
+      try {
+        endpoint = new URL(COUNTER_URL);
+        if (endpoint.protocol !== "https:" || endpoint.hostname !== "script.google.com" ||
+            !/\/s\/[^/]+\/exec\/?$/.test(endpoint.pathname)) throw new Error("Invalid URL");
+      } catch (error) {
+        output.title = "Homepage counter is not connected";
+        return;
+      }
+
+      // Only the real root/index page on MK316.github.io counts a visit.
+      // Local previews and preview.html show the count without incrementing it.
+      const isHomepage = location.hostname.toLowerCase() === "mk316.github.io" &&
+                         (location.pathname === "/" || location.pathname === "/index.html");
+      output.title = "Loading homepage visits…";
+
+      if (isHomepage) {
+        // A simple cross-origin POST is sent without requiring CORS response access.
+        // Never retry automatically: the first request might already have incremented.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+          await fetch(endpoint.href, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "omit",
+            body: new URLSearchParams({ event: "homepage", site: "mk316.github.io" }),
+            signal: controller.signal
+          });
+        } catch (error) {
+          // Still attempt a read-only count display, without repeating the increment.
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      // Read-only JSONP from the owner's Apps Script, since only a public count is returned.
+      const script = document.createElement("script");
+      const callbackName = "mk316HomepageCounterV1";
+      let finished = false;
+      let timer;
+      function cleanup() {
+        clearTimeout(timer);
+        script.remove();
+        delete window[callbackName];
+      }
+      function fail() {
+        if (finished) return;
+        finished = true;
+        output.title = "Visit count unavailable";
+        output.textContent = "—";
+        cleanup();
+      }
+      window[callbackName] = function (data) {
+        if (finished) return;
+        if (!data || data.ok !== true || !Number.isSafeInteger(data.count) || data.count < 0) {
+          fail();
+          return;
+        }
+        finished = true;
+        output.textContent = new Intl.NumberFormat("en-US").format(data.count);
+        output.title = "Cumulative homepage visits, including carried-forward legacy count";
+        cleanup();
+      };
+      const readUrl = new URL(endpoint.href);
+      readUrl.searchParams.set("format", "jsonp");
+      readUrl.searchParams.set("_", Date.now().toString());
+      script.src = readUrl.href;
+      script.async = true;
+      script.onerror = fail;
+      script.onload = () => { if (!finished) fail(); };
+      timer = setTimeout(fail, 15000);
+      document.head.appendChild(script);
+    }
+    loadHomepageCounter();
+
     const menu = document.querySelector(".menu-toggle");
     const nav = document.getElementById("site-nav");
     const closeMenu = () => {
