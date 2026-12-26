@@ -115,6 +115,22 @@
   .detail-list a { display:flex; justify-content:space-between; align-items:center; gap:20px; }
   .detail-list strong { font-weight:600; font-size:1rem; display:block; }
   .detail-list small { color:var(--soft); display:block; font-size:.8rem; margin-top:3px; }
+  /* Teaching: one course pane, current semester by default, archives on demand. */
+  .semester-controls { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; border-bottom:1px solid var(--line); margin-bottom:22px; }
+  .semester-current { background:none; border:0; border-bottom:2px solid transparent; padding:10px 0 12px; cursor:pointer; color:var(--soft); font-size:.88rem; font-weight:600; }
+  .semester-current[aria-pressed="true"] { color:var(--olive); border-bottom-color:var(--olive); }
+  .semester-archive-control { display:flex; align-items:center; gap:10px; margin-block:4px 9px; }
+  .semester-archive-control label { color:var(--soft); font-size:.8rem; }
+  .semester-archive-control select { color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:6px 10px; font-size:.82rem; min-width:152px; }
+  .semester-archive-control select:focus-visible { outline:2px solid var(--olive); outline-offset:2px; }
+  .semester-heading { display:flex; align-items:baseline; gap:10px 16px; flex-wrap:wrap; margin-bottom:15px; }
+  .semester-heading h3 { font-family:var(--serif); font-weight:400; font-size:1.65rem; letter-spacing:-.035em; line-height:1.15; }
+  .semester-note { font-size:.76rem; color:var(--soft); }
+  #teaching-courses { border-bottom:1px solid var(--line); }
+  #teaching-courses li:first-child { padding-top:10px; }
+  #teaching-courses li { padding-block:12px; }
+  #teaching-courses strong { font-weight:550; }
+
   .topics { list-style:none; padding:0; margin:22px 0 0; }
   .topics li { border-bottom:1px solid var(--line); padding:10px 0; }
   .topics li:first-child { border-top:1px solid var(--line); }
@@ -283,14 +299,75 @@
   </section>
 
   <section class="section" id="teaching" aria-labelledby="teaching-title">
-    <div><h2 id="teaching-title">Teaching</h2><p class="section-intro">Learn Python coding for language research and education.</p></div>
+    <div><h2 id="teaching-title">Teaching</h2><p class="section-intro">Courses and digital classrooms.</p></div>
     <div class="section-content">
-      <ul class="detail-list">
-        <li><a href="https://mk316home.streamlit.app/About_My_Digital_Classroom" target="_blank" rel="noopener noreferrer"><span><strong>Digital Classroom Archives</strong><small>Courses and customized learning platforms</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://engproclassroom.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Pronunciation</strong><small>Undergraduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://englishphonetics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>English Phonetics</strong><small>Undergraduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://applied-linguistics.streamlit.app/" target="_blank" rel="noopener noreferrer"><span><strong>Applied Linguistics</strong><small>Graduate course · Digital Classroom</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      </ul>
+      <div class="semester-controls" aria-label="Choose a teaching semester">
+        <button type="button" class="semester-current" id="teaching-current" aria-pressed="true" aria-controls="teaching-panel">Current Semester</button>
+        <div class="semester-archive-control">
+          <label for="teaching-archive">Archives</label>
+          <select id="teaching-archive" aria-controls="teaching-panel"><option value="">Select semester</option></select>
+        </div>
+      </div>
+      <div id="teaching-panel" aria-labelledby="teaching-semester-title">
+        <div class="semester-heading" aria-live="polite">
+          <h3 id="teaching-semester-title">Spring 2027</h3>
+          <span class="semester-note" id="teaching-semester-note">Planned courses</span>
+        </div>
+        <ul class="detail-list" id="teaching-courses"></ul>
+        <noscript><ul class="detail-list"><li>English Pronunciation Practice</li><li>English Phonetics</li><li>English Linguistics I</li><li>Graduate Course</li></ul></noscript>
+      </div>
+      <a class="text-link" href="https://mk316home.streamlit.app/About_My_Digital_Classroom" target="_blank" rel="noopener noreferrer">Digital Classroom Archives <span aria-hidden="true">↗</span></a>
+      <!-- TEACHING SEMESTERS / 학기별 과목 관리
+           Update current courses' url values as links become available.
+           Add an object to archives for each previous semester. No new HTML is needed. -->
+      <script type="application/json" id="teaching-semester-data">
+{
+  "current": {
+    "semester": "Spring 2027",
+    "note": "Planned courses",
+    "courses": [
+      {
+        "name": "English Pronunciation Practice",
+        "url": null
+      },
+      {
+        "name": "English Phonetics",
+        "url": null
+      },
+      {
+        "name": "English Linguistics I",
+        "url": null
+      },
+      {
+        "name": "Graduate Course",
+        "url": null
+      }
+    ]
+  },
+  "archives": [
+    {
+      "semester": "Fall 2026",
+      "courses": [
+        {
+          "name": "English Pronunciation",
+          "description": "Undergraduate course · Digital Classroom",
+          "url": "https://engproclassroom.streamlit.app/"
+        },
+        {
+          "name": "English Phonetics",
+          "description": "Undergraduate course · Digital Classroom",
+          "url": "https://englishphonetics.streamlit.app/"
+        },
+        {
+          "name": "Applied Linguistics",
+          "description": "Graduate course · Digital Classroom",
+          "url": "https://applied-linguistics.streamlit.app/"
+        }
+      ]
+    }
+  ]
+}
+      </script>
     </div>
   </section>
 
@@ -378,6 +455,77 @@
   <span><a href="https://github.com/MK316" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></span>
 </footer>
 </div>
+<script>
+  (() => {
+    "use strict";
+    const data = JSON.parse(document.getElementById("teaching-semester-data").textContent);
+    const currentButton = document.getElementById("teaching-current");
+    const archive = document.getElementById("teaching-archive");
+    const title = document.getElementById("teaching-semester-title");
+    const note = document.getElementById("teaching-semester-note");
+    const courses = document.getElementById("teaching-courses");
+    if (!currentButton || !archive || !title || !note || !courses) return;
+
+    // Build the dropdown directly from the editable archive data.
+    const archives = new Map(data.archives.map(semester => [semester.semester, semester]));
+    for (const semester of data.archives) {
+      const option = document.createElement("option");
+      option.value = semester.semester;
+      option.textContent = semester.semester;
+      archive.appendChild(option);
+    }
+
+    function renderSemester(semester, isCurrent) {
+      title.textContent = semester.semester;
+      note.textContent = semester.note || "";
+      note.hidden = !semester.note;
+      currentButton.setAttribute("aria-pressed", String(isCurrent));
+      archive.value = isCurrent ? "" : semester.semester;
+      courses.replaceChildren();
+
+      for (const course of semester.courses) {
+        const item = document.createElement("li");
+        const content = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = course.name;
+        content.appendChild(name);
+        if (course.description) {
+          const small = document.createElement("small");
+          small.textContent = course.description;
+          content.appendChild(small);
+        }
+        if (course.url) {
+          let url;
+          try { url = new URL(course.url, location.href); } catch (_) {}
+          if (url && (url.protocol === "https:" || url.protocol === "http:")) {
+            const link = document.createElement("a");
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const arrow = document.createElement("span");
+            arrow.className = "arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "↗";
+            link.append(content, arrow);
+            item.appendChild(link);
+          } else item.appendChild(content);
+        } else item.appendChild(content);
+        courses.appendChild(item);
+      }
+    }
+
+    const showCurrent = () => renderSemester(data.current, true);
+    currentButton.addEventListener("click", showCurrent);
+    archive.addEventListener("change", () => {
+      const semester = archives.get(archive.value);
+      if (semester) renderSemester(semester, false);
+      else showCurrent();
+    });
+    // Navigating back to Teaching always shows the current semester first.
+    document.querySelectorAll('a[href="#teaching"]').forEach(link => link.addEventListener("click", showCurrent));
+    showCurrent();
+  })();
+</script>
 <script>
   (() => {
     const snow = document.getElementById("page-snow");
