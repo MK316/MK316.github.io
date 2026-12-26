@@ -156,6 +156,10 @@
   .platform { font-size:.68rem; color:var(--soft); white-space:nowrap; }
   .empty { padding:28px 0; color:var(--soft); }
   .site-footer { border-top:1px solid var(--line); padding-block:24px 44px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--soft); font-size:.75rem; }
+  .back-to-top { position:fixed; right:max(20px, env(safe-area-inset-right)); bottom:max(20px, env(safe-area-inset-bottom)); z-index:6; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:8px 13px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--olive); cursor:pointer; font-size:.78rem; font-weight:650; line-height:1; }
+  .back-to-top:hover { border-color:var(--olive); background:var(--wash); }
+  .back-to-top .top-arrow { font-size:1.2rem; line-height:1; }
+
   @media (max-width:880px) {
     .site-header { min-height:72px; flex-wrap:wrap; gap:0; padding-block:15px; }
     .menu-toggle { display:inline-flex; align-items:center; gap:6px; font-size:.86rem; cursor:pointer; }
@@ -455,6 +459,23 @@
   <span><a href="https://github.com/MK316" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></span>
 </footer>
 </div>
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden><span class="top-arrow" aria-hidden="true">↑</span><span>Top</span></button>
+<script>
+  (() => {
+    const button = document.getElementById("back-to-top");
+    if (!button) return;
+    const sync = () => { button.hidden = window.scrollY < 360; };
+    window.addEventListener("scroll", sync, {passive:true});
+    window.addEventListener("pageshow", sync);
+    button.addEventListener("click", () => {
+      const home = document.querySelector("#home .brand");
+      if (home) home.focus({preventScroll:true});
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      window.scrollTo({top:0, behavior});
+    });
+    sync();
+  })();
+</script>
 <script>
   (() => {
     "use strict";
