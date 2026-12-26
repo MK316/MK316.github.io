@@ -44,6 +44,17 @@
   .hero-intro { font-size:clamp(.91rem,1.25vw,1rem); color:var(--soft); max-width:75ch; margin-top:0; margin-inline:auto; }
   .hero-foot { display:flex; gap:20px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:17px; }
   .hero-foot a { border-bottom:1px solid var(--olive); padding-bottom:4px; font-weight:600; font-size:.87rem; }
+  .qr-trigger { display:inline-flex; justify-content:center; align-items:center; width:31px; height:31px; flex-shrink:0; padding:3px; background:#fff; border:1px solid transparent; border-radius:3px; cursor:pointer; }
+  .qr-trigger img { width:22px; height:22px; image-rendering:pixelated; }
+  .qr-trigger:hover { border-color:var(--line); }
+  .qr-dialog { width:min(360px, calc(100vw - 36px)); max-height:calc(100vh - 36px); margin:auto; padding:26px 28px 24px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); text-align:center; }
+  .qr-dialog::backdrop { background:rgba(20,24,22,.28); }
+  .qr-dialog h2 { font-family:var(--serif); font-weight:400; font-size:1.55rem; line-height:1.15; padding-inline:15px; }
+  .qr-close { position:absolute; top:8px; right:10px; width:34px; height:34px; display:grid; place-items:center; border:none; background:transparent; color:var(--soft); cursor:pointer; font-size:1.5rem; line-height:1; }
+  #qr-dialog-image { width:min(296px, 100%); height:auto; aspect-ratio:1; margin:15px auto 10px; image-rendering:pixelated; }
+  .qr-open-link { color:var(--olive); border-bottom:1px solid var(--line); padding-bottom:3px; font-size:.83rem; font-weight:600; }
+  @media (max-width:600px) { .qr-trigger { width:36px; height:36px; } }
+
   /* Six-armed, branching ice crystals across the viewport; static markup, click-through overlay. */
   .page-snow { position:fixed; inset:0; overflow:hidden; z-index:2; pointer-events:none; }
   .page-snowflake {
@@ -268,6 +279,7 @@
       <div class="hero-foot">
         <a href="#teaching">Digital Classroom <span aria-hidden="true">↗</span></a>
         <a href="#apps">Explore the apps <span aria-hidden="true">↗</span></a>
+        <button class="qr-trigger" type="button" data-qr-name="MK316.github.io" data-qr-url="https://mk316.github.io/" aria-haspopup="dialog" aria-controls="qr-dialog" aria-label="Show homepage QR code" title="Show homepage QR code" hidden><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAABd0lEQVR42u2ZQW7DMAwEd4v+/8vTA0kpteW0xxbYIEEMgacBSQ1po198PpSoRCUqUX8t6lOSXM9YGGn91Wl4XXmJpkZzM2afhteV12JlGbm5bYLhdeE1BUnnl2TSv36KcpGyphjD6yG/pnFJht3IwuvMyyu/sPrHnIbXtxK8n1jEv9761+QS7jI09XX86+wTtEwYS9auRZJfJ59wZZfrmVWo8a8Dr4VmXZOFrMsyvO75hWQ6rdwiRvr9u3m7ZsZuYoUtvB7rsfLJe/iGuSHD6+YThm701bJ4GSfD6+arW+fRtq5ts+F16V9zEY5ZVKppVD+8rvN2j9lGi9w4fnjdo/yyjTDyGH7y69S/qvjawxqdMw/9uJ/YFTgGln7/7KtrBGpVdfz+KQooAaNLkTVPxleP+5zRepbne7wsvA7z9kt3p1YUr0vW8DpGgQW2JJDsmbnD6xJV7asX07jfqa0LMrwu/tWSP65/fecRXkf/SqUlKlGJ+kdRX5QuqmhSdqEvAAAAAElFTkSuQmCC" alt="" width="22" height="22"></button>
       </div>
     </div>
     <button id="snow-toggle" class="snow-toggle" type="button" aria-controls="page-snow" aria-label="Pause snowfall" hidden>Pause snow</button>
@@ -459,7 +471,47 @@
   <span><a href="https://github.com/MK316" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; · &nbsp; <a href="#home">Back to top ↑</a></span>
 </footer>
 </div>
+<dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
+  <button type="button" class="qr-close" id="qr-dialog-close" aria-label="Close QR code" title="Close">×</button>
+  <h2 id="qr-dialog-title">QR code</h2>
+  <img id="qr-dialog-image" alt="QR code for the selected page" width="296" height="296">
+  <a class="qr-open-link" id="qr-dialog-link" href="#">Open page ↗</a>
+</dialog>
 <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden><span class="top-arrow" aria-hidden="true">↑</span><span>Top</span></button>
+<script>
+  (() => {
+    const dialog = document.getElementById("qr-dialog");
+    const closeButton = document.getElementById("qr-dialog-close");
+    const title = document.getElementById("qr-dialog-title");
+    const image = document.getElementById("qr-dialog-image");
+    const openLink = document.getElementById("qr-dialog-link");
+    if (!dialog || !closeButton || !title || !image || !openLink || typeof dialog.showModal !== "function") return;
+    let returnFocus = null;
+
+    document.querySelectorAll(".qr-trigger").forEach(button => {
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        returnFocus = button;
+        title.textContent = button.dataset.qrName;
+        image.src = button.querySelector("img").src;
+        image.alt = "QR code for " + button.dataset.qrName + ": " + button.dataset.qrUrl;
+        openLink.href = button.dataset.qrUrl;
+        dialog.showModal();
+        closeButton.focus();
+      });
+    });
+    closeButton.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      if (e.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+    openLink.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      if (returnFocus) returnFocus.focus({preventScroll:true});
+    });
+  })();
+</script>
 <script>
   (() => {
     const button = document.getElementById("back-to-top");
