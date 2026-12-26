@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MK316 — language, education, and technology. Research, digital classroom, and applications by Miran Kim at Gyeongsang National University.">
+<meta name="description" content="MK316 — What It Means to Speak. Research, digital classroom, and applications by Miran Kim at Gyeongsang National University.">
 <meta name="color-scheme" content="light">
-<title>MK316 · Language, Education &amp; Technology</title>
+<title>MK316 · What It Means to Speak</title>
 <style>
   :root {
     --paper: #fff;
@@ -30,7 +30,7 @@
   .wrap { max-width:1320px; padding-inline:clamp(24px,5.4vw,82px); margin-inline:auto; }
   .skip { position:absolute; left:12px; top:-60px; padding:10px 16px; background:#fff; border:1px solid var(--line); z-index:10; }
   .skip:focus { top:12px; }
-  .site-header { display:flex; align-items:center; justify-content:space-between; gap:36px; min-height:94px; border-bottom:1px solid var(--line); }
+  .site-header { display:flex; align-items:center; justify-content:space-between; gap:36px; min-height:94px; }
   .brand { font-size:24px; font-weight:750; letter-spacing:-.065em; white-space:nowrap; }
   .brand span { color:var(--olive); font-weight:500; }
   .site-nav { display:flex; gap:clamp(13px,2.2vw,31px); flex-wrap:wrap; align-items:center; }
@@ -38,20 +38,17 @@
   .site-nav a:last-child { color:var(--olive); font-weight:650; }
   .menu-toggle { display:none; border:0; padding:8px 0 8px 12px; background:none; color:var(--ink); }
   .eyebrow { font-size:.69rem; font-weight:650; letter-spacing:.15em; text-transform:uppercase; color:var(--olive); }
-  .hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(35px,6.8vw,100px); padding-block:clamp(66px,8vw,115px) 40px; }
-  .hero h1 { font-family:var(--serif); font-size:clamp(3.2rem,6.45vw,6.35rem); line-height:.98; font-weight:400; letter-spacing:-.055em; margin-block:25px 25px; }
-  .hero h1 span { display:block; }
-  .hero h1 .last { color:var(--olive); }
-  .hero-intro { font-size:clamp(.98rem,1.3vw,1.13rem); color:var(--soft); max-width:40ch; }
-  .hero-foot { display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:30px; }
+  .hero { display:flex; flex-direction:column; align-items:center; text-align:center; padding-block:clamp(28px,4vw,52px) 44px; }
+  .hero h1 { font-family:var(--serif); font-size:clamp(1.75rem,3.65vw,2.8rem); line-height:1.15; font-weight:400; letter-spacing:-.045em; margin-block:13px 24px; text-wrap:balance; }
+  .hero-intro { font-size:clamp(.98rem,1.3vw,1.08rem); color:var(--soft); max-width:64ch; margin-top:22px; }
+  .hero-foot { display:flex; gap:20px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:18px; }
   .hero-foot a { border-bottom:1px solid var(--olive); padding-bottom:4px; font-weight:600; font-size:.87rem; }
-  .hero-photo { width:100%; }
+  .hero-photo { width:min(100%, 580px); margin-inline:auto; }
   .hero-photo img { width:100%; height:auto; }
-  .photo-caption { display:flex; justify-content:space-between; gap:12px; margin-top:9px; font-size:.72rem; color:var(--soft); }
-  .identity { border-top:1px solid var(--line); padding-top:15px; margin-top:18px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:.73rem; color:var(--soft); }
+  .identity { margin-top:12px; display:flex; flex-wrap:wrap; gap:10px 15px; align-items:center; justify-content:center; font-size:.73rem; color:var(--soft); }
   .visitor { height:19px; width:auto; display:inline-block; vertical-align:middle; }
-  .cats { margin-block:13px 32px; }
-  .cats img { width:100%; height:auto; object-fit:contain; max-height:145px; }
+  .cats { margin-block:0 6px; }
+  .cats img { width:100%; height:auto; object-fit:contain; object-position:center; max-height:76px; }
   .cats-fallback { height:1px; background:var(--line); }
   .quick-index { border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:0 36px; margin-bottom:clamp(50px,8vw,94px); }
   .quick-index a { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 14px; padding:19px 0; border-bottom:1px solid var(--line); }
@@ -102,16 +99,15 @@
     .menu-toggle { display:inline-flex; align-items:center; gap:6px; font-size:.86rem; cursor:pointer; }
     .site-nav { display:none; flex-basis:100%; padding-top:15px; gap:11px 21px; }
     .site-nav.is-open { display:flex; }
-    .hero { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:30px; padding-top:55px; }
-    .hero h1 { font-size:clamp(2.8rem,7.4vw,5rem); }
+    .hero { padding-top:32px; }
     .section { grid-template-columns:1fr; gap:24px; }
     .section-intro { max-width:55ch; }
   }
   @media (max-width:600px) {
     .wrap { padding-inline:21px; }
     .brand { font-size:22px; }
-    .hero { grid-template-columns:1fr; padding-top:49px; padding-bottom:28px; gap:35px; }
-    .hero h1 { font-size:clamp(3.25rem,13vw,4.6rem); }
+    .hero { padding-top:26px; padding-bottom:32px; }
+    .hero h1 { font-size:clamp(1.8rem,6.5vw,2.45rem); margin-top:12px; margin-bottom:20px; }
     .quick-index { grid-template-columns:1fr; }
     .apps-heading { align-items:start; flex-direction:column; }
     .app-controls { align-items:start; flex-direction:column; gap:8px; }
@@ -121,7 +117,8 @@
     .app-item a { grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; }
     .app-item a .platform { grid-column:1; grid-row:2; }
     .app-item a .arrow { grid-column:2; grid-row:1 / span 2; }
-    .cats { margin-bottom:24px; }
+    .cats { margin-bottom:4px; }
+    .cats img { max-height:42px; }
   }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
 </style>
@@ -141,35 +138,30 @@
     <a href="#apps">App Studio</a>
   </nav>
 </header>
-<main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow">Miran Kim · Gyeongsang National University</p>
-      <h1 id="hero-title"><span>Language.</span><span>Education.</span><span class="last">Technology.</span></h1>
-      <p class="hero-intro">Exploring language and learning through research, teaching, and code.</p>
-      <div class="hero-foot">
-        <a href="#teaching">Digital Classroom <span aria-hidden="true">↗</span></a>
-        <a href="#apps">Explore the apps <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div>
-      <figure class="hero-photo">
-        <!-- Existing original photo. Absolute URL also works when this HTML is opened locally. -->
-        <img src="https://mk316.github.io/images/mainlogo01.png" alt="Black-and-white photograph of snow-covered traditional Korean earthenware jars in a garden" fetchpriority="high">
-        <figcaption class="photo-caption"><span>MK316 depuis 2022</span><span>Est. 15 May 2022</span></figcaption>
-      </figure>
-      <div class="identity">
-        <!-- Same visitor counter identity as the old homepage. -->
-        <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
-        <span>Since May 15, 2022</span>
-      </div>
-    </div>
-  </section>
   <div class="cats">
     <!-- Existing cat artwork; local copy may be used if the remote image stops loading. -->
     <img id="cat-line" src="https://github.com/MK316/MK-316/raw/main/images/octocat-2-line.png" alt="Two black cats, one using a laptop, joined by a thin line" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='images/octocat-2-line.png'}else{this.hidden=true;document.getElementById('cats-fallback').hidden=false}">
     <div id="cats-fallback" class="cats-fallback" hidden></div>
   </div>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Miran Kim · Gyeongsang National University</p>
+    <h1 id="hero-title">What It Means to Speak</h1>
+    <figure class="hero-photo">
+      <!-- Existing original photo. Absolute URL also works when this HTML is opened locally. -->
+      <img src="https://mk316.github.io/images/mainlogo01.png" alt="Black-and-white photograph of snow-covered traditional Korean earthenware jars in a garden" fetchpriority="high">
+    </figure>
+    <div class="identity">
+      <!-- Same visitor counter identity as the old homepage. -->
+      <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
+      <span>Since May 15, 2022</span>
+    </div>
+    <p class="hero-intro">Rethinking language, learning, and human communication in the age of AI.</p>
+    <div class="hero-foot">
+      <a href="#teaching">Digital Classroom <span aria-hidden="true">↗</span></a>
+      <a href="#apps">Explore the apps <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
   <nav class="quick-index" aria-label="Explore the site">
     <a href="#research"><span><strong>Research</strong><small>Phonetics, phonology &amp; language learning</small></span><span class="arrow" aria-hidden="true">↗</span></a>
     <a href="#teaching"><span><strong>Teaching</strong><small>Courses &amp; digital classrooms</small></span><span class="arrow" aria-hidden="true">↗</span></a>
