@@ -43,7 +43,41 @@
   .hero-intro { font-size:clamp(.98rem,1.3vw,1.08rem); color:var(--soft); max-width:64ch; margin-top:22px; }
   .hero-foot { display:flex; gap:20px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:18px; }
   .hero-foot a { border-bottom:1px solid var(--olive); padding-bottom:4px; font-weight:600; font-size:.87rem; }
-  .hero-photo { width:min(100%, 580px); margin-inline:auto; }
+  .hero-pair { width:100%; max-width:970px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.94fr); align-items:center; gap:clamp(26px,5.2vw,76px); margin-inline:auto; }
+  .hero-photo { width:100%; margin-inline:auto; }
+  .poem { text-align:left; padding-block:4px; min-width:0; --poem-row:3rem; position:relative; isolation:isolate; }
+  /* A quiet snowfall behind the poem only, on the existing white background. */
+  .poem-snow { position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
+  .poem-snowflake {
+    position:absolute; top:-10px; left:var(--flake-x); width:var(--flake-size); height:var(--flake-size);
+    border-radius:50%; background:#c5cdcf; opacity:0;
+    filter:blur(var(--flake-blur)); animation:poem-snowfall var(--flake-duration) linear var(--flake-delay) infinite;
+  }
+  .poem-heading, .poem-window { position:relative; z-index:1; }
+  .poem.is-paused .poem-snowflake { animation-play-state:paused; }
+  @keyframes poem-snowfall {
+    0% { top:-10px; transform:translateX(0); opacity:0; }
+    12% { opacity:var(--flake-opacity); }
+    50% { transform:translateX(calc(var(--flake-drift) * .6)); }
+    88% { opacity:var(--flake-opacity); }
+    100% { top:105%; transform:translateX(var(--flake-drift)); opacity:0; }
+  }
+  .poem-heading { display:flex; justify-content:space-between; gap:10px; align-items:baseline; margin-bottom:8px; }
+  .poem h2 { font-family:var(--serif); font-size:clamp(1.75rem,2.6vw,2.3rem); font-weight:400; letter-spacing:-.035em; color:var(--olive); line-height:1.15; }
+  .poem-toggle { background:none; border:none; padding:3px 0; font-size:.7rem; color:var(--soft); cursor:pointer; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+  .poem-window { height:calc(var(--poem-row) * 4); overflow:hidden; }
+  .poem-track { list-style:none; padding:0; margin:0; }
+  .poem-track li { height:var(--poem-row); display:flex; align-items:center; font-family:var(--serif); font-size:clamp(1rem,1.65vw,1.23rem); font-style:italic; line-height:1.4; color:var(--ink); }
+  .poem-track.is-animated { animation:poem-rise 20s ease-in-out infinite; will-change:transform; }
+  .poem-track.is-paused { animation-play-state:paused; }
+  /* Four equal-height original lines followed by an identical copy. Each motion advances exactly one line. */
+  @keyframes poem-rise {
+    0%, 20% { transform:translateY(0); }
+    25%, 45% { transform:translateY(-12.5%); }
+    50%, 70% { transform:translateY(-25%); }
+    75%, 95% { transform:translateY(-37.5%); }
+    100% { transform:translateY(-50%); }
+  }
   .hero-photo img { width:100%; height:auto; }
   .identity { margin-top:12px; display:flex; flex-wrap:wrap; gap:10px 15px; align-items:center; justify-content:center; font-size:.73rem; color:var(--soft); }
   .visitor { height:19px; width:auto; display:inline-block; vertical-align:middle; }
@@ -107,6 +141,10 @@
     .wrap { padding-inline:21px; }
     .brand { font-size:22px; }
     .hero { padding-top:26px; padding-bottom:32px; }
+    .hero-pair { grid-template-columns:1fr; max-width:460px; gap:24px; }
+    .poem { --poem-row:3.15rem; padding-inline:4px; }
+    .poem-heading { margin-bottom:9px; }
+    .poem-track li { font-size:1.06rem; }
     .hero h1 { font-size:clamp(1.8rem,6.5vw,2.45rem); margin-top:12px; margin-bottom:20px; }
     .quick-index { grid-template-columns:1fr; }
     .apps-heading { align-items:start; flex-direction:column; }
@@ -120,7 +158,11 @@
     .cats { margin-bottom:4px; }
     .cats img { max-height:42px; }
   }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+    .poem-track.is-animated { animation:none !important; transform:none !important; }
+    .poem-toggle, .poem-snow { display:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -134,7 +176,6 @@
     <a href="#research">Research</a>
     <a href="#teaching">Teaching</a>
     <a href="#talks">Talks &amp; Workshops</a>
-    <a href="#resources">Resources</a>
     <a href="#apps">App Studio</a>
   </nav>
 </header>
@@ -147,14 +188,34 @@
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow">Miran Kim · Gyeongsang National University</p>
     <h1 id="hero-title">What It Means to Speak</h1>
-    <figure class="hero-photo">
-      <!-- Existing original photo. Absolute URL also works when this HTML is opened locally. -->
-      <img src="https://mk316.github.io/images/mainlogo01.png" alt="Black-and-white photograph of snow-covered traditional Korean earthenware jars in a garden" fetchpriority="high">
-    </figure>
-    <div class="identity">
-      <!-- Same visitor counter identity as the old homepage. -->
-      <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
-      <span>Since May 15, 2022</span>
+    <div class="hero-pair">
+      <div class="hero-visual">
+        <figure class="hero-photo">
+          <!-- Existing original photo. Absolute URL also works when this HTML is opened locally. -->
+          <img src="https://mk316.github.io/images/mainlogo01.png" alt="Black-and-white photograph of snow-covered traditional Korean earthenware jars in a garden" fetchpriority="high">
+        </figure>
+        <div class="identity">
+          <!-- Same visitor counter identity as the old homepage. -->
+          <img class="visitor" src="https://komarev.com/ghpvc/?color=blueviolet&amp;label=VISIT+count&amp;username=MK316" alt="Visit count" onerror="this.hidden=true">
+          <span>Since May 15, 2022</span>
+        </div>
+      </div>
+      <div class="poem" aria-labelledby="poem-title">
+        <div class="poem-snow" id="poem-snow" aria-hidden="true"></div>
+        <div class="poem-heading">
+          <h2 id="poem-title">Sound of Silence</h2>
+          <button id="poem-toggle" class="poem-toggle" type="button" aria-controls="poem-track" aria-label="Pause poem and snowfall animation" hidden>Pause</button>
+        </div>
+        <div class="poem-window">
+          <!-- Original four-line poem. The script appends a hidden duplicate for a seamless loop. -->
+          <ul class="poem-track" id="poem-track">
+            <li>Between two breaths, a thought takes shape.</li>
+            <li>A pause makes room for another voice.</li>
+            <li>The unspoken, too, can carry meaning.</li>
+            <li>In silence, we learn to listen.</li>
+          </ul>
+        </div>
+      </div>
     </div>
     <p class="hero-intro">Rethinking language, learning, and human communication in the age of AI.</p>
     <div class="hero-foot">
@@ -304,6 +365,44 @@
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
     window.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+
+    // Snow: small, slowly drifting flakes behind the poem. No image or external library required.
+    const snowLayer = document.getElementById("poem-snow");
+    if (snowLayer) {
+      for (let i = 0; i < 26; i++) {
+        const flake = document.createElement("span");
+        const duration = 11 + (i * 7 % 12);
+        flake.className = "poem-snowflake";
+        flake.style.setProperty("--flake-x", ((i * 37 + 3) % 100) + "%");
+        flake.style.setProperty("--flake-size", (2 + (i * 3 % 5)) + "px");
+        flake.style.setProperty("--flake-duration", duration + "s");
+        flake.style.setProperty("--flake-delay", -(i * 1.83 % duration).toFixed(2) + "s");
+        flake.style.setProperty("--flake-drift", ((i * 11 % 45) - 22) + "px");
+        flake.style.setProperty("--flake-opacity", (0.31 + (i * 13 % 35) / 100).toFixed(2));
+        flake.style.setProperty("--flake-blur", (i % 3 * .35) + "px");
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    // Poem: duplicate the original lines and reveal an accessible pause/play control.
+    const poemTrack = document.getElementById("poem-track");
+    const poemToggle = document.getElementById("poem-toggle");
+    if (poemTrack && poemToggle) {
+      const originalLines = Array.from(poemTrack.children);
+      originalLines.forEach(line => {
+        const duplicate = line.cloneNode(true);
+        duplicate.setAttribute("aria-hidden", "true");
+        poemTrack.appendChild(duplicate);
+      });
+      poemTrack.classList.add("is-animated");
+      poemToggle.hidden = false;
+      poemToggle.addEventListener("click", () => {
+        const paused = poemTrack.classList.toggle("is-paused");
+        poemTrack.closest(".poem").classList.toggle("is-paused", paused);
+        poemToggle.textContent = paused ? "Play" : "Pause";
+        poemToggle.setAttribute("aria-label", paused ? "Play poem and snowfall animation" : "Pause poem and snowfall animation");
+      });
+    }
 
     const controls = document.getElementById("app-controls");
     const search = document.getElementById("app-search");
